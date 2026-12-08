@@ -2,7 +2,9 @@
 
 /*                                    USE CTRL + F TO Navigate                                             */
 /*                                        1. Global Code                                                   */
+/*                                           -> 1.1 Global Mobile View                                     */
 /*                                        2. Main Page                                                     */
+/*                                           -> 2.1 Main Mobile View                                       */
 /*                                        3. Menu Page                                                     */
 /*                                        4. Contact Page                                                  */
 /*                                        5. Order Page                                                    */
@@ -143,6 +145,9 @@ nav.navbar_link a:hover::after {
     background-color: var(--tealOrder);
 }
 
+
+
+/*--------FONTS------------------ */
 /* Fredoka Fonts */
 .navbar_name, 
 .hero_text h2,
@@ -153,6 +158,14 @@ nav.navbar_link a:hover::after {
 .footer_title {
     font-family: "Fredoka", sans-serif;
 }
+
+/* Nunito Fonts */
+.hero_desc{
+    font-family: 'Nunito Sans', sans-serif;
+}
+/*--------FONTS------------------ */
+
+
 
 /* Color Red: All Fonts */
 .navbar_name, 
@@ -262,10 +275,95 @@ a.activePage {
     font-weight: bold;
     font-size: 0.98rem;
 }
+
+/* ------------------------------------------GLOBAL MOBILE VIEW---------------------------------------------- */
+
+@media (max-width: 768px){
+
+    /* Header */
+    header{
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem 1.5rem;
+    }
+
+        .logo-cc{
+            width: 3.5rem;
+            height: 3.5rem;
+        }
+
+        .navbar_name{
+            font-size: 1.2rem;
+            width: auto;
+        }
+
+        nav.navbar_link{
+            gap: 1.8rem;
+            padding-top: 0;
+        }
+
+        .navbar_buttons{
+            width: 100%;
+            padding-top: 0;
+            gap: 0.8rem;
+        }
+
+            .navbar_buttons button{
+                flex: 1;
+                width: auto;
+                height: 2.5rem;
+            }
+
+    /* Footer */
+    .footer{
+        padding: 2rem 1.5rem;
+    }
+
+        .footer_main{
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .footer_brand{
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-left: 0;
+        }
+
+            .footer_logo_img{
+                width: 4rem;
+                height: 4rem;
+                padding-bottom: 0;
+            }
+
+            .footer_title{
+                font-size: 1.4rem;
+            }
+
+            .footer_tagline{
+                padding-top: 0.3rem;
+            }
+
+        .footer_right{
+            width: 100%;
+            align-items: center;
+            margin-right: 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--cream);
+        }
+
+            .footer_nav{
+                justify-content: center;
+            }
+}
 /* ////////////////////////////////////////////////////////////////////////////////////////////////////////// */
 
 
 
+
+/* ////////////////////////////////////////////////////////////////////////////////////////////////////////// */
 /* ----------------------------------------(1)MAIN PAGE/ HOME PAGE -------------------------------------------*/
 
 /* Hero */
@@ -273,63 +371,290 @@ a.activePage {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 3rem;
-    padding: 3rem 2rem;
-    border-bottom: 5rem solid var(--goldDiv);
+    gap: 4rem;                
+    padding: 3rem 6rem;        
+    border-bottom: 2px solid #9c3d3d;
+
+    background-image: url(./images/Vector.jpg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
-.hero_text {
+    .hero_text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+    }
+        .hero_eyebrow {
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .hero_text h2 {
+            font-size: 4.5rem;
+            line-height: 1.08;
+            font-weight: 600;
+        }
+        .hero_desc {
+            line-height: 1.6;        
+            max-width: 45ch;          
+            margin: 0;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 500 ;
+            font-size: 1.2rem;
+    
+        }
+        .hero_button {
+            padding: 0.8rem 1.6rem;
+            border-radius: 1.3rem;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+    .hero_img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+        .hero_img_img{
+            width: 100%;
+            height: auto;
+            position: relative;
+            max-width: 45rem;
+        }
+        .hero_img :nth-child(2) {   /* span */
+            display: block;          
+            width: 100%;             
+            margin-top: 0.75rem;
+            padding-right: 20%;     
+            text-align: right;
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            color: var(--red);
+        }
+/* hero */
+
+/* mhp */
+.menu_homepage{
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-
-    margin-left: 5rem;
+    margin: 6rem;
+    gap: 1.5rem;
 }
 
-.hero_eyebrow {
-    font-size: 0.8rem;
-    font-weight: 700;
+    .mhp_foods{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        justify-items: center;
+        gap: 2rem;
+    }
+        .mhp_card{
+            overflow: hidden;
+            width: 100%;
+            border: 2px solid #9c3d3d;
+            border-radius: 20px;
+            background: #faf2e8;
+        }
+            .mhp_card img{
+                display: block;          
+                width: 100%;              
+                aspect-ratio: 16 /9;   
+                object-fit: cover;       
+                border-radius: 1rem;
+            }
+
+            .mhp_card_body{
+                display: flex;
+                flex-direction: column;
+                margin: 2rem;
+            }
+
+                .mhp_card_body span,
+                .mhp_card_body h3 {
+                    padding: 0.4rem 0;
+                }
+
+                .mhp_card_body span{
+                    display: inline-block;
+                    max-width: 10rem;
+                    background-color: #f6be58;
+                    border-radius: 20px;
+                    text-align: start;
+                    padding-left: 1rem;
+                    font-weight: bold;
+                    margin-bottom: 1rem;
+                }
+
+                .mhp_card_body h3{
+                    font-size: 2rem;
+                    font-weight: 600;
+                }
+
+                .mhp_card_body div{
+                    display: flex;
+                    justify-content: space-between;
+                }
+                    .mhp_card_price{
+                        font-size: 1.5rem ;
+                        color: #5B3A29;
+                        font-weight: 600;
+                        margin-top: 1rem;
+                    }
+
+                    .mhp_card_button{
+                        border-radius: 20px;
+                        margin-top: 1rem;
+                        padding: 1rem 3rem;
+                        background-color: #156c6d;
+                    }
+
+                    .mhp_card_button:hover{
+                        cursor: pointer;
+                        background-color: #0e4849;
+                    }
+
+        .mhp_h{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+            .mhp_header_title{
+                font-size: 3rem;
+                font-weight: 600;
+                margin: 0.7rem 0;
+            }
+
+            .mhp_button{
+                text-decoration: none;
+                font-size: 1.2rem;
+                color:#9c3d3d;
+                font-weight: 600;
+                border: 2px solid #9c3d3d;
+                padding: 1rem 2rem;
+                border-radius: 30px;
+                transition: background 0.2s, color 0.2s;
+            }
+
+            .mhp_button:hover {
+                background: #9c3d3d;
+                color: #faf2e8;
+            }
+        
+/* details */
+.details{
+    margin: 0 6rem 6rem 6rem;
 }
 
-.hero_text h2 {
-    font-size: 3.625rem;
-    line-height: 1.08;
-    
+    .dh{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 2rem;
+        padding: 2rem;
+        background-color: #f6be58;
+        border: 2px solid #9c3d3d;
+        border-radius: 20px;
+    }
+
+        .dh_header{
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .dh_desc{
+            margin-top: 1.5rem;
+        }
+
+        .dh_eyebrow{
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .dh_text{
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .dh_bottext{
+            font-size: 0.9rem;
+        }
+
+/* --------------------------------------------HOME PAGE MOBILE VIEW------------------------------------------------ */
+
+@media (max-width: 768px){
+
+    /* Hero */
+    .hero{
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 2rem 1.5rem;
+    }
+
+        .hero_text h2{
+            font-size: 2.5rem;
+        }
+
+        .hero_desc{
+            font-size: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .hero_img :nth-child(2){
+            padding-right: 0;
+        }
+
+    /* Menu homepage */
+    .menu_homepage{
+        margin: 3rem 1.5rem;
+    }
+
+        .mhp_h{
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+            .mhp_header_title{
+                font-size: 2rem;
+            }
+
+            .mhp_button{
+                font-size: 1rem;
+                padding: 0.8rem 1.5rem;
+            }
+
+        .mhp_foods{
+            grid-template-columns: 1fr;
+        }
+
+            .mhp_card_body{
+                margin: 1.5rem;
+            }
+
+                .mhp_card_body h3{
+                    font-size: 1.6rem;
+                }
+
+                .mhp_card_button{
+                    padding: 1rem 1.5rem;
+                }
+
+    /* Details */
+    .details{
+        margin: 0 1.5rem 3rem 1.5rem;
+    }
+
+        .dh{
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
 }
-
-.hero_desc {
-    line-height: 6.45;
-}
-
-.hero_button {
-    padding: 0.8rem 1.6rem;
-    border-radius: 1.3rem;
-    text-decoration: none;
-    font-weight: 700;
-}
-
-.hero_img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    
-}
-
-.hero_img span {
-    display: block;
-    margin-top: 0.5rem;
-    text-align: right;
-    font-size: 0.75rem;
-}
-
-
 /* ----------------------------------------(2)MAIN PAGE/ HOME PAGE -------------------------------------------*/
 /* ////////////////////////////////////////////////////////////////////////////////////////////////////////// */
-
-
-
-
 
 
 
